@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { products } from '../catalog/products.js';
+import { countries } from '../catalog/countries.js';
+import { shippingRates } from '../catalog/shipping.js';
+const router = Router();
+router.get('/', (_req, res) => res.json({ products, countries, shippingRates }));
+router.get('/products', (_req, res) => res.json({ products }));
+router.get('/countries', (_req, res) => res.json({ countries }));
+router.get('/shipping', (_req, res) => res.json({ shippingRates }));
+export default router;

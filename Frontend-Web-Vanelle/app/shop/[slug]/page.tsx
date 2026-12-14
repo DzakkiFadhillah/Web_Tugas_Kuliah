@@ -1,0 +1,3 @@
+import {notFound} from 'next/navigation';import {SiteShell,Breadcrumb} from '../../components/Chrome';import {ProductDetail} from '../../components/ProductDetail';import {productBySlug,products} from '../../../lib/products';
+export function generateStaticParams(){return products.map(p=>({slug:p.slug}))}
+export default async function ProductPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=productBySlug(slug);if(!p)notFound();return <SiteShell><main className="detail-page"><div className="container"><Breadcrumb segments={[{name:'Shop',href:'/shop'},{name:p.name}]}/><ProductDetail product={p}/></div></main></SiteShell>}

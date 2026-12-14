@@ -1,0 +1,64 @@
+/* Vanelle / Editorial Experience, 19. Utility before ornamentation. */
+.v-reading-track {
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:151;
+  pointer-events:none;background:transparent;
+}
+.v-reading-track>span {
+  display:block;height:100%;width:100%;background:#d8b08a;
+  transform:scaleX(0);transform-origin:left center;will-change:transform;
+}
+.v-return-top {
+  position:fixed;bottom:23px;right:23px;z-index:85;
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;padding:10px 15px;
+  border:1px solid #916f56;border-radius:3px;
+  background:#321c0f;color:#f3e4c9;font:600 12px/1.2 'DM Sans',Arial,sans-serif;
+  box-shadow:0 5px 16px #321c0f24;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);
+  transition:opacity .22s ease,transform .22s ease,visibility .22s ease,background-color .18s ease;
+}
+.v-return-top.is-visible {opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.v-return-top:hover {background:#50321f;transform:translateY(-2px)}
+.v-return-top:focus-visible {outline:3px solid #829948;outline-offset:3px}
+.v-return-top span:first-child {font-size:18px;line-height:1}
+@media(min-width:691px) and (prefers-reduced-motion:no-preference){
+  /* Very slight optical camera drift, never an overlaid text or heavy parallax. */
+  .home-hero .hero-photo {transform:translate3d(0,var(--editorial-drift,0px),0) scale(1.026);transform-origin:center center;will-change:transform}
+}
+@media(prefers-reduced-motion:no-preference) {
+  /* Photographs unveil like an editorial page instead of another fade-up. */
+  .v-reveal.v-editorial-photo {
+    transform:none;clip-path:inset(0 0 16% 0 round 15px);filter:brightness(.90);
+    transition:opacity 740ms ease,clip-path 940ms cubic-bezier(.18,.84,.26,1),filter 940ms ease;
+  }
+  .v-reveal.v-editorial-photo.v-is-visible {transform:none;clip-path:inset(0 0 0 0 round 15px);filter:brightness(1)}
+  /* The italic word arrives as a second deliberate beat in editorial headings. */
+  .v-reveal :is(h2 em,h1 em) {display:inline-block;transition:transform 650ms cubic-bezier(.2,.8,.2,1),opacity 650ms ease;transform:translateY(5px);opacity:.55}
+  .v-reveal.v-is-visible :is(h2 em,h1 em) {transform:translateY(0);opacity:1}
+  /* Focus and hover share the same treatment for keyboard users. */
+  .product-card:focus-visible,.product-card:focus-within {border-color:#a67c58}
+  .product-card:focus-visible .product-card-photo img,.product-card:focus-within .product-card-photo img {transform:scale(1.035)}
+  .product-arrow {transition:background-color 230ms ease,border-color 230ms ease,transform 230ms cubic-bezier(.22,1,.36,1)}
+  .product-card:is(:hover,:focus-visible,:focus-within) .product-arrow {background:#321c0f;color:#f3e4c9;transform:translateX(2px)}
+  .detail-tabs button,.account-tabs button {position:relative}
+  .detail-tabs button:focus-visible,.account-tabs button:focus-visible {outline-offset:-2px}
+  .site-footer .footer-nav a {text-decoration:none;transition:color 200ms ease,text-decoration-color 200ms ease}
+  .site-footer .footer-nav a:hover,.site-footer .footer-nav a:focus-visible {text-decoration:underline;text-underline-offset:4px}
+  .add-feedback,.contact-success,.live-alert {box-shadow:0 8px 16px #321c0f0b}
+  /* Form error appears where the user needs the correction, not as a page shake. */
+  .checkout-field-error {animation:v-error-arrival 230ms ease-out both}
+  @keyframes v-error-arrival {from{opacity:.4;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+  .home-hero .hero-copy .eyebrow::after {
+    content:'';display:inline-block;vertical-align:middle;margin-left:16px;height:1px;width:37px;
+    background:#d9b994;transform-origin:left;animation:v-rule-draw 950ms 420ms both;
+  }
+  @keyframes v-rule-draw {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media(max-width:690px){.v-return-top{right:15px;bottom:15px;padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){
+  .v-return-top {transition:none;transform:none!important}
+  .home-hero .hero-photo {transform:none!important}
+  .v-editorial-photo {clip-path:none!important;filter:none!important}
+  .v-reveal :is(h2 em,h1 em) {transform:none!important;opacity:1!important}
+  .checkout-field-error {animation:none!important}
+}
